@@ -2,10 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://raelize.com/blog/ai-fi-reproducing-adb-to-root-on-googles-tv-streamer-using-claude/</loc>
-    <lastmod>2026-05-19T09:00:00+02:00</lastmod>
-  </url><url>
     <loc>https://raelize.com/blog/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/cve-2024-22013/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/google/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/blog/google-wifi-pro-secure-boot-bypass-cve-2024-22013/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/secure-boot/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/u-boot/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/tags/wifi-pro/</loc>
+    <lastmod>2026-11-26T09:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://raelize.com/blog/ai-fi-reproducing-adb-to-root-on-googles-tv-streamer-using-claude/</loc>
     <lastmod>2026-05-19T09:00:00+02:00</lastmod>
   </url><url>
     <loc>https://raelize.com/tags/claude-code/</loc>
@@ -17,19 +41,10 @@
     <loc>https://raelize.com/tags/fault-injection/</loc>
     <lastmod>2026-05-19T09:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://raelize.com/tags/google/</loc>
-    <lastmod>2026-05-19T09:00:00+02:00</lastmod>
-  </url><url>
     <loc>https://raelize.com/tags/inspector/</loc>
     <lastmod>2026-05-19T09:00:00+02:00</lastmod>
   </url><url>
     <loc>https://raelize.com/tags/keysight/</loc>
-    <lastmod>2026-05-19T09:00:00+02:00</lastmod>
-  </url><url>
-    <loc>https://raelize.com/</loc>
-    <lastmod>2026-05-19T09:00:00+02:00</lastmod>
-  </url><url>
-    <loc>https://raelize.com/tags/</loc>
     <lastmod>2026-05-19T09:00:00+02:00</lastmod>
   </url><url>
     <loc>https://raelize.com/tags/tv-streamer-4k/</loc>
@@ -60,9 +75,6 @@
     <lastmod>2026-05-10T15:00:00+02:00</lastmod>
   </url><url>
     <loc>https://raelize.com/tags/esp32/</loc>
-    <lastmod>2026-05-10T15:00:00+02:00</lastmod>
-  </url><url>
-    <loc>https://raelize.com/tags/secure-boot/</loc>
     <lastmod>2026-05-10T15:00:00+02:00</lastmod>
   </url><url>
     <loc>https://raelize.com/tags/voltage-glitching/</loc>
