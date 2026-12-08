@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Sun, 10 May 2026 15:00:00 +0200</lastBuildDate>
+			<lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0100</lastBuildDate>
 		
 			<atom:link href="https://raelize.com/tags/esp32/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Espressif ESP32: Secure Boot V1 Bypass</title>
+				<link>https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/</guid>
+				<description>The ESP32 ROM copies 2nd-stage bootloader segments to attacker-controlled load addresses before the Secure Boot V1 digest is verified. Write access to the SPI flash yields arbitrary code execution at boot, with no knowledge of the Secure Boot key.</description>
+			</item>
 			<item>
 				<title>AI-FI: Giving Claude Code Glitch Skills for Bypassing Secure Boot</title>
 				<link>https://raelize.com/blog/ai-fi-giving-claude-code-glitch-skills-for-bypassing-secure-boot/</link>

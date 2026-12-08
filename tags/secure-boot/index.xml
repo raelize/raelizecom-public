@@ -1,18 +1,32 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Secure-Boot on Raelize - Embedded Device Security Testing, Consultancy &amp; Training</title>
+		<title>Secure Boot on Raelize - Embedded Device Security Testing, Consultancy &amp; Training</title>
 		<link>https://raelize.com/tags/secure-boot/</link>
-		<description>Recent content in Secure-Boot on Raelize - Embedded Device Security Testing, Consultancy &amp; Training</description>
+		<description>Recent content in Secure Boot on Raelize - Embedded Device Security Testing, Consultancy &amp; Training</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
 		
 		
 		
 		
-			<lastBuildDate>Sun, 10 May 2026 15:00:00 +0200</lastBuildDate>
+			<lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0100</lastBuildDate>
 		
 			<atom:link href="https://raelize.com/tags/secure-boot/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Espressif ESP32: Secure Boot V1 Bypass</title>
+				<link>https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/</guid>
+				<description>The ESP32 ROM copies 2nd-stage bootloader segments to attacker-controlled load addresses before the Secure Boot V1 digest is verified. Write access to the SPI flash yields arbitrary code execution at boot, with no knowledge of the Secure Boot key.</description>
+			</item>
+			<item>
+				<title>Google Wifi Pro: Secure Boot Bypass (CVE-2024-22013)</title>
+				<link>https://raelize.com/blog/google-wifi-pro-secure-boot-bypass-cve-2024-22013/</link>
+				<pubDate>Thu, 26 Nov 2026 09:00:00 +0100</pubDate>
+				<guid>https://raelize.com/blog/google-wifi-pro-secure-boot-bypass-cve-2024-22013/</guid>
+				<description>U-Boot on the Google Wifi Pro loads an unauthenticated environment from eMMC. Setting a single variable makes it boot an unsigned kernel, yielding persistent root and the /data LUKS key.</description>
+			</item>
 			<item>
 				<title>AI-FI: Giving Claude Code Glitch Skills for Bypassing Secure Boot</title>
 				<link>https://raelize.com/blog/ai-fi-giving-claude-code-glitch-skills-for-bypassing-secure-boot/</link>

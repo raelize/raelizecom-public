@@ -10,9 +10,72 @@
 		
 		
 		
-			<lastBuildDate>Tue, 19 May 2026 09:00:00 +0200</lastBuildDate>
+			<lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0100</lastBuildDate>
 		
 			<atom:link href="https://raelize.com/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Esp32</title>
+				<link>https://raelize.com/tags/esp32/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/esp32/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Espressif</title>
+				<link>https://raelize.com/tags/espressif/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/espressif/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Fault-Injection</title>
+				<link>https://raelize.com/tags/fault-injection/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/fault-injection/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>ROM</title>
+				<link>https://raelize.com/tags/rom/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/rom/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Secure Boot</title>
+				<link>https://raelize.com/tags/secure-boot/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/secure-boot/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>CVE-2024-22013</title>
+				<link>https://raelize.com/tags/cve-2024-22013/</link>
+				<pubDate>Thu, 26 Nov 2026 09:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/cve-2024-22013/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Google</title>
+				<link>https://raelize.com/tags/google/</link>
+				<pubDate>Thu, 26 Nov 2026 09:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/google/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>U-Boot</title>
+				<link>https://raelize.com/tags/u-boot/</link>
+				<pubDate>Thu, 26 Nov 2026 09:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/u-boot/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Wifi Pro</title>
+				<link>https://raelize.com/tags/wifi-pro/</link>
+				<pubDate>Thu, 26 Nov 2026 09:00:00 +0100</pubDate>
+				<guid>https://raelize.com/tags/wifi-pro/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Claude-Code</title>
 				<link>https://raelize.com/tags/claude-code/</link>
@@ -25,20 +88,6 @@
 				<link>https://raelize.com/tags/emfi/</link>
 				<pubDate>Tue, 19 May 2026 09:00:00 +0200</pubDate>
 				<guid>https://raelize.com/tags/emfi/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Fault Injection</title>
-				<link>https://raelize.com/tags/fault-injection/</link>
-				<pubDate>Tue, 19 May 2026 09:00:00 +0200</pubDate>
-				<guid>https://raelize.com/tags/fault-injection/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Google</title>
-				<link>https://raelize.com/tags/google/</link>
-				<pubDate>Tue, 19 May 2026 09:00:00 +0200</pubDate>
-				<guid>https://raelize.com/tags/google/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -102,20 +151,6 @@
 				<link>https://raelize.com/tags/chipwhisperer-husky/</link>
 				<pubDate>Sun, 10 May 2026 15:00:00 +0200</pubDate>
 				<guid>https://raelize.com/tags/chipwhisperer-husky/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Esp32</title>
-				<link>https://raelize.com/tags/esp32/</link>
-				<pubDate>Sun, 10 May 2026 15:00:00 +0200</pubDate>
-				<guid>https://raelize.com/tags/esp32/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Secure-Boot</title>
-				<link>https://raelize.com/tags/secure-boot/</link>
-				<pubDate>Sun, 10 May 2026 15:00:00 +0200</pubDate>
-				<guid>https://raelize.com/tags/secure-boot/</guid>
 				<description></description>
 			</item>
 			<item>

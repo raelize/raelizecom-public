@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+	<meta charset="utf-8">
+
+	<!-- mobile responsive meta -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- title -->
+	
+	<title>Espressif ESP32: Secure Boot V1 Bypass | Raelize</title>
+
+	<!-- meta description -->
+	
+	
+	
+	<meta name="description" content="A software-only bypass of ESP32 Secure Boot V1: the ROM copies bootloader segments to attacker-controlled addresses before the digest is checked, giving …">
+	
+	<meta name="author" content="Raelize B.V.">
+
+	<!-- canonical -->
+	<link rel="canonical" href="https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/">
+
+	<!-- Open Graph -->
+	
+	
+	
+	<meta property="og:site_name" content="Raelize">
+	<meta property="og:title" content="Espressif ESP32: Secure Boot V1 Bypass">
+	<meta property="og:description" content="A software-only bypass of ESP32 Secure Boot V1: the ROM copies bootloader segments to attacker-controlled addresses before the digest is checked, giving …">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://raelize.com/blog/espressif-esp32-secure-boot-v1-bypass/">
+	<meta property="og:image" content="https://raelize.com/img/esp32/rom/poc-bypass.gif">
+	
+	<meta property="article:published_time" content="2026-12-08T12:00:00&#43;01:00">
+	<meta property="article:modified_time" content="2026-12-08T12:00:00&#43;01:00">
+	
+
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@raelizecom">
+	<meta name="twitter:title" content="Espressif ESP32: Secure Boot V1 Bypass">
+	<meta name="twitter:description" content="A software-only bypass of ESP32 Secure Boot V1: the ROM copies bootloader segments to attacker-controlled addresses before the digest is checked, giving …">
+	<meta name="twitter:image" content="https://raelize.com/img/esp32/rom/poc-bypass.gif">
+
+	<!-- JSON-LD structured data -->
+	
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		"headline": "\"Espressif ESP32: Secure Boot V1 Bypass\"",
+		"description": "\"A software-only bypass of ESP32 Secure Boot V1: the ROM copies bootloader segments to attacker-controlled addresses before the digest is checked, giving …\"",
+		"url": "https:\/\/raelize.com\/blog\/espressif-esp32-secure-boot-v1-bypass\/",
+		"datePublished": "2026-12-08T12:00:00\u002b01:00",
+		"dateModified": "2026-12-08T12:00:00\u002b01:00",
+		"image": "https:\/\/raelize.com\/img\/esp32\/rom\/poc-bypass.gif",
+		"author": {"@type": "Organization", "name": "Raelize"},
+		"publisher": {
+			"@type": "Organization",
+			"name": "Raelize",
+			"logo": {"@type": "ImageObject", "url": "https:\/\/raelize.com\/images\/logo.png"}
+		},
+		"mainEntityOfPage": {"@type": "WebPage", "@id": "https:\/\/raelize.com\/blog\/espressif-esp32-secure-boot-v1-bypass\/"}
+	}
+	</script>
+	
+
+	<!-- RSS feed discovery -->
+	
+
+	<meta name="generator" content="Hugo 0.171.2">
+
+	<!-- plugins -->
+	
+	<link rel="stylesheet" href="https://raelize.com/plugins/bootstrap/bootstrap.min.css">
+	
+	<link rel="stylesheet" href="https://raelize.com/plugins/themify-icons/themify-icons.css">
+	
+	<link rel="stylesheet" href="https://raelize.com/plugins/magnific-popup/magnific-popup.css">
+	
+	<link rel="stylesheet" href="https://raelize.com/plugins/slick/slick.css">
+	
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Anaheim%7cQuattrocento&#43;Sans:400,700&amp;display=swap">
+	
+
+	<!-- Main Stylesheet -->
+	
+	<link rel="stylesheet" href="https://raelize.com/css/style.min.css" media="screen">
+
+	<!-- Custom stylesheet - for your changes -->
+	
+  <link rel="stylesheet" href="https://raelize.com/css/custom.min.css" media="screen">
+
+	<!--Favicon-->
+	 <link rel="icon" type="image/png" sizes="192x192" href="https://raelize.com/images/android-chrome-192x192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://raelize.com/images/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://raelize.com/images/favicon-16x16.png">
+	<link rel="shortcut icon" href="https://raelize.com/images/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="https://raelize.com/images/apple-touch-icon.png">
+
+	
+	<!-- Global Site Tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-WYF12SDGBM"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-WYF12SDGBM');
+	</script>
+	
+
+	<!-- Custom javascript by Raelize (defines brand wordmark variables used inline in body) -->
+	
+	<script src="https://raelize.com/js/custom.min.js"></script>
+</head>
+
+
+<body id="body" data-spy="scroll" data-target=".navbar" data-offset="55">
+  <div id="content">
+    
+ <section class="sticky-top navigation">
+	<div class="container">
+		<nav class="navbar navbar-expand-lg navbar-dark">
+			<a class="navbar-brand p-0" href="/">
+				
+				<img class="lozad" data-src="https://raelize.com/images/logo.png" alt="Raelize - Embedded Device Security Testing, Consultancy &amp; Training" height="42">
+				
+			</a>
+
+			<button class="navbar-toggler rounded-0" type="button" data-toggle="collapse" data-target="#navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navigation">
+				<ul class="navbar-nav ml-auto">
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/about">about</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/#services">overview</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/training">training</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/consultancy">consultancy</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/testing">testing</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/publications">publications</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/blog">blog</a>
+					</li>
+					
+					<li class="nav-item">
+            <a class="nav-link" href="/#contact">contact</a>
+					</li>
+					
+				</ul>
+				
+			</div>
+		</nav>
+	</div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <hr />
+                <h1>Espressif ESP32: Secure Boot V1 Bypass</h1>
+                
+                <p>Tuesday, Dec 8, 2026</p>
+                <hr />
+                
+            </div>
+            <div class="col-lg-8 offset-lg-2">
+                <div class="post-single-content" background-color="0xff"><table class="advisory-meta">
+    <tr><th>CVE</th><td>None</td></tr>
+    <tr><th>Affected</th><td>Espressif ESP32 (all revisions) with Secure Boot V1; ESP32 prior to v3.0 is NRND</td></tr>
+    <tr><th>Discovered by</th><td><a href="https://raelize.com">Raelize</a></td></tr>
+    <tr><th>Timeline</th><td>Reported to Espressif in November 2026</td></tr>
+    <tr><th>Severity</th><td>High</td></tr>
+    <tr><th>CVSS 3.1</th><td><strong>6.8</strong> (<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"><code>AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></a>)</td></tr>
+    <tr><th>CWE</th><td><a href="https://cwe.mitre.org/data/definitions/696.html">CWE-696</a> Incorrect Behavior Order</td></tr>
+    <tr><th>Fixed</th><td>The ROM cannot be updated. Espressif recommends Secure Boot V2 (default on ECO3+) and flash encryption (see <a href="#mitigation">Mitigation</a>).</td></tr>
+</table>
+<h2 id="summary">Summary</h2>
+<p>The ESP32 ROM copies every segment of the 2nd-stage bootloader image to its load
+address <strong>before</strong> the Secure Boot V1 digest is checked, and validates neither
+the destination nor the length. An attacker who can write the SPI flash gets an
+arbitrary write before authentication, which we turn into arbitrary code
+execution at boot. No knowledge of the Secure Boot key is needed.</p>
+<p>All ESP32 revisions (v0, v1 and v3/ECO3) are affected when Secure Boot V1 is
+used; newer chips (ESP32-S2, -S3, -C series) use Secure Boot V2 and are not
+vulnerable.</p>
+<hr>
+<h2 id="root-cause">Root cause</h2>
+<p>The function <code>ets_unpack_flash_code</code> (<code>0x40007018</code>) parses the image header and
+copies each segment to the load address from that header before the digest is
+evaluated.
+Neither the destination nor the length is validated, so the loop is an
+arbitrary-address, arbitrary-length write with attacker-controlled data.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#6272a4">// ets_unpack_flash_code (0x40007018) — simplified from Ghidra decompilation
+</span></span></span><span style="display:flex;"><span>seg_count <span style="color:#ff79c6">=</span> image_header<span style="color:#ff79c6">-&gt;</span>segments;       <span style="color:#6272a4">// byte 1, up to 255: NOT validated
+</span></span></span><span style="display:flex;"><span><span style="color:#ff79c6">for</span> (i <span style="color:#ff79c6">=</span> <span style="color:#bd93f9">0</span>; i <span style="color:#ff79c6">&lt;</span> seg_count; i<span style="color:#ff79c6">++</span>) {
+</span></span><span style="display:flex;"><span>    load_addr <span style="color:#ff79c6">=</span> seg_header<span style="color:#ff79c6">-&gt;</span>load_addr;    <span style="color:#6272a4">// 32-bit, attacker-controlled
+</span></span></span><span style="display:flex;"><span>    length    <span style="color:#ff79c6">=</span> seg_header<span style="color:#ff79c6">-&gt;</span>length;       <span style="color:#6272a4">// 32-bit, attacker-controlled
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6272a4">// copies segment data to load_addr — NO bounds check on either field
+</span></span></span><span style="display:flex;"><span>    <span style="color:#50fa7b">memcpy</span>((<span style="color:#8be9fd">void</span> <span style="color:#ff79c6">*</span>)load_addr, seg_data, length);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#50fa7b">ets_secure_boot_hash</span>(seg_data, length);   <span style="color:#6272a4">// feeds the hash, nothing more
+</span></span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">if</span> (<span style="color:#50fa7b">ets_secure_boot_check_finish</span>() <span style="color:#ff79c6">==</span> <span style="color:#bd93f9">1</span>) {    <span style="color:#6272a4">// 0x400075B7: too late
+</span></span></span><span style="display:flex;"><span>    <span style="color:#50fa7b">ets_printf</span>(<span style="color:#f1fa8c">&#34;secure boot check fail&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">return</span> <span style="color:#bd93f9">1</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#50fa7b">jump</span>(entry_point);
+</span></span></code></pre></div><p>We exploited this by loading segments on top of the ROM&rsquo;s exception handler
+table (<code>_xtos_exc_handler_table</code>) and then triggering a store fault inside the
+copy loop itself, redirecting execution into our payload before the digest
+comparison is reached.</p>
+<hr>
+<h2 id="proof-of-concept">Proof of concept</h2>
+<p>A signed bootloader boots normally:</p>
+<a href="/img/esp32/rom/poc-signed-boot.gif">
+    <img src="/img/esp32/rom/poc-signed-boot.gif" alt="A correctly signed ESP32 bootloader passing Secure Boot V1 and booting normally" loading="lazy" style="width:90%; max-width:90%">
+</a>
+<p>When the vulnerability is exploited, attacker code runs at boot and <code>secure boot check fail</code> never appears:</p>
+<a href="/img/esp32/rom/poc-bypass.gif">
+    <img src="/img/esp32/rom/poc-bypass.gif" alt="The PoC image running attacker code at boot without triggering the Secure Boot V1 digest check" loading="lazy" style="width:90%; max-width:90%">
+</a>
+<p>The exploit achieves code execution during the segment copy loop, before any
+signature verification takes place.</p>
+<hr>
+<h2 id="impact">Impact</h2>
+<p>Complete bypass of Secure Boot V1 on the ESP32: an attacker can run arbitrary
+code at boot without the Secure Boot key. The code runs in the ROM context
+before any user code and persists across reboots. All it requires is write
+access to the SPI flash.</p>
+<hr>
+<h2 id="mitigation">Mitigation</h2>
+<p>The ROM cannot be updated on shipped silicon. Espressif considers ESP32
+revisions prior to v3.0 NRND (not recommended for new designs) and recommends
+Secure Boot V2, which is the default on ECO3 (v3.x) onwards and verifies before
+copying segments.</p>
+<p>On ESP32 v0/v1, enable flash encryption in release mode with the download-mode
+encryption paths and JTAG disabled; this prevents chosen plaintext reaching
+flash but does not fix the ROM and does not help when the attacker can write
+encrypted data.</p>
+<hr>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v1.html">ESP32 Secure Boot V1</a> (ESP-IDF documentation)</li>
+<li><a href="https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf">ESP32 Technical Reference Manual</a></li>
+<li><a href="https://github.com/espressif/esp-rom-elfs">esp-rom-elfs</a> (ROM ELFs for static analysis)</li>
+</ul>
+<hr>
+<p>Feel free to reach out if you have any questions and/or remarks.</p>
+<p>- Raelize.</p>
+</div>
+                
+
+                
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+
+  </div><!-- end Contact Area -->
+<footer id="footer" class="section-bg">
+	<div class="container">
+		<div class="row wow fadeInUp" data-wow-duration="500ms">
+			<div class="col-xl-12">
+
+				<!-- Footer Social Links -->
+				<div class="social-icon">
+					<ul class="list-inline">
+						
+						<li class="list-inline-item"><a href="https://twitter.com/raelizecom" rel="nofollow"><i class="ti-twitter-alt"></i></a></li>
+						
+						<li class="list-inline-item"><a href="https://www.linkedin.com/company/raelize" rel="nofollow"><i class="ti-linkedin"></i></a></li>
+						
+					</ul>
+				</div>
+
+				<!-- copyright -->
+				<div class="copyright text-center">
+					<a href="https://raelize.com/">
+						<img src="https://raelize.com/images/logo.png" alt="Raelize - Embedded Device Security Testing, Consultancy &amp; Training" height="42" />
+					</a>
+					<br>
+					<p>Copyright &copy;2026 Raelize B.V. <br> Powered by <a href="https://gohugo.io">Hugo</a> and <a href="https://themefisher.com">Themefisher</a>.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>
+<!-- /footer -->
+
+<!-- Google Map API -->
+
+
+<!-- JS Plugins -->
+
+<script src="https://raelize.com/plugins/jquery/jquery.min.js"></script>
+
+<script src="https://raelize.com/plugins/bootstrap/bootstrap.min.js"></script>
+
+<script src="https://raelize.com/plugins/slick/slick.min.js"></script>
+
+<script src="https://raelize.com/plugins/shuffle/shuffle.min.js"></script>
+
+<script src="https://raelize.com/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+
+<script src="https://raelize.com/plugins/lazy-load/lozad.min.js"></script>
+
+
+<!-- Main Script -->
+
+<script src="https://raelize.com/js/script.min.30c5d71cc6d4427af95614c557ab5b3e327ad2aa865d9c4cb3e3af601bd051948abde36c96cad1b4cb71909318d0e18c.js" integrity="sha384-MMXXHMbUQnr5VhTFV6tbPjJ60qqGXZxMs&#43;OvYBvQUZSKveNslsrRtMtxkJMY0OGM"></script>
+
+
+</body>
+
+</html>
