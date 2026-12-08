@@ -234,8 +234,8 @@
     <figcaption>EMFI Setup Diagram</figcaption>
 </p>
 <p style="text-align:center;">
-    <img alt="Photo of the actual EMFI setup with probe above the ESP32" loading="lazy" src="/img/esp32/otp/setup-real.png" style="max-width: 49%; width: 400px">
-    <img alt="Zoomed photo of the EM probe positioned over the ESP32 die" loading="lazy" src="/img/esp32/otp/setup-real-zoomed.png" style="max-width: 49%; width: 400px">
+    <img alt="Photo of the actual EMFI setup with probe above the ESP32" loading="lazy" src="/img/esp32/otp/setup-real.webp" style="max-width: 49%; width: 400px">
+    <img alt="Zoomed photo of the EM probe positioned over the ESP32 die" loading="lazy" src="/img/esp32/otp/setup-real-zoomed.webp" style="max-width: 49%; width: 400px">
     <figcaption>Actual EMFI Setup</figcaption>
 </p>
 <p>The advantages of injecting injecting EM glitches, compared to voltage glitches, is that the required target modifications are limited and that it&rsquo;s possible to affect specific parts of the chip&rsquo;s circuitry. On the other hand, there is a disadvantage as well, as it&rsquo;s required to identify a vulnerable location where the <em>OTP Transfer</em> can be affected. However, using the Riscure setup, we were able to perform our experiments at different locations automatically.</p>
@@ -277,7 +277,7 @@
 <h4 id="exploration">Exploration</h4>
 <p>We performed ~165,000 experiments with a glitch power randomized between 50% and 100%. The results of this glitch campaign are shown below.</p>
 <p style="text-align:center;">
-    <img alt="Plot of successful glitches corrupting bits in the shadow registers" loading="lazy" src="/img/esp32/otp/success.png" style="max-width: 100%; width: 600px">
+    <img alt="Plot of successful glitches corrupting bits in the shadow registers" loading="lazy" src="/img/esp32/otp/success.webp" style="max-width: 100%; width: 600px">
     <figcaption>Successful glitches</figcaption>
 </p>
 <p>When we analyze the successful glitches, we see that we are able to perform bit-level corruptions inside the data stored in the shadow registers as is shown below.</p>
@@ -291,7 +291,7 @@
 </span></span></span></code></pre></div></small>
 <p>When we analyze the area where we observe the successful glitches, we see that there are specific moments in time where we are able to affect the data stored in the shadow registers.</p>
 <p style="text-align:center;">
-    <img alt="Zoomed plot showing specific moments where the data can be affected" loading="lazy" src="/img/esp32/otp/success-zoomed.png" style="max-width: 100%; width: 600px">
+    <img alt="Zoomed plot showing specific moments where the data can be affected" loading="lazy" src="/img/esp32/otp/success-zoomed.webp" style="max-width: 100%; width: 600px">
     <figcaption>Successful glitches</figcaption>
 </p>
 <p>As expected, as it&rsquo;s likely that the OTP memory is copied into the shadow registers sequentially, we will need to glitch earlier if we want to corrupt a bit at the start of block 0 and later when we want to corrupt a bit at the end. This timing dependency is visualized in the plot below.</p>
@@ -317,7 +317,7 @@
 <p>We programmed a correctly signed bootloader that prints all the fuses, this allowed us to identify a successful attack. Also, it allows us to identify if we glitch too early (i.e., we modify a bit before the read protection bit) and similarly when we are too late.</p>
 <p>We performed 450,000 experiments, which resulted in 189 successful glitches where we were able to read out the Secure Boot key.</p>
 <p style="text-align:center;">
-    <img alt="Plot of successful glitches reading out the Secure Boot key" loading="lazy" src="/img/esp32/otp/attack-1-success.png" style="max-width: 100%; width: 600px">
+    <img alt="Plot of successful glitches reading out the Secure Boot key" loading="lazy" src="/img/esp32/otp/attack-1-success.webp" style="max-width: 100%; width: 600px">
     <figcaption>Attack 1 (Successful glitches)</figcaption>
 </p>
 <p>As you can see in the glitched output below, the read protection bit changed from 1 to 0 which allowed us to read out the Secure Boot key.</p>
@@ -368,12 +368,12 @@
 <p>We programmed a valid bootloader, but it&rsquo;s no so relevant for this attack as we are aiming to affect hardware instead of software.</p>
 <p>We performed 250,000 experiments, which resulted in 14 successful glitches where we were able to enable the JTAG interfaces in order to extract the unencrypted flash contents.</p>
 <p style="text-align:center;">
-    <img alt="Plot of successful glitches enabling the disabled JTAG interface" loading="lazy" src="/img/esp32/otp/attack-4-success.png" style="max-width: 100%; width: 600px">
+    <img alt="Plot of successful glitches enabling the disabled JTAG interface" loading="lazy" src="/img/esp32/otp/attack-4-success.webp" style="max-width: 100%; width: 600px">
     <figcaption>Attack 4 (Successful glitches)</figcaption>
 </p>
 <p>In the screenshot below we demonstrate reading out the unencrypted flash contents using the JTAG interface. We used a standard FT2232 from FTDI to interface with the JTAG interface using the OpenOCD software found in Espressif&rsquo;s ESP-IDF.</p>
 <p style="text-align:center;">
-    <img alt="Screenshot of reading unencrypted flash contents over the unlocked JTAG" loading="lazy" src="/img/esp32/otp/attack-4-success2.png" style="max-width: 100%; width: 600px">
+    <img alt="Screenshot of reading unencrypted flash contents over the unlocked JTAG" loading="lazy" src="/img/esp32/otp/attack-4-success2.webp" style="max-width: 100%; width: 600px">
     <figcaption>Attack 4 (Reading out the flash contents)</figcaption>
 </p>
 <p>When we focus the glitch parameters around the region where we observe the successful glitches, we have a success rate of roughly ~0.12%, which allows us to unlock the JTAG interface within a few minutes.</p>

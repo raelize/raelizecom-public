@@ -281,7 +281,7 @@
 <p style="text-align:center;"><img src="/img/2020-02-D-Link-CVEs/do_cgi_bof.png" alt="do_cgi function copying the module name without a bounds check" loading="lazy" style="max-width: 100%; width: 600px"></p>
 <p>A long <code>cgi</code> module name will overwrite the return address saved on the stack, allowing for a classical stack buffer overflow which is easy to exploit.</p>
 <p>The <code>do_cgi()</code> function can, in principle, only be accessed after authentication. However, unauthenticated exploitation of this vulnerability is possible by combining it with <a href="/blog/d-link-dsl-2640b-security-advisories/#cve-2020-9277----d-link-dsl-2640b---cgi-authentication-bypass">CVE-2020-9277</a>. In the picture below we exploit this vulnerability without authentication, execute a reverse shell payload.</p>
-<p style="text-align:center;"><img src="/img/2020-02-D-Link-CVEs/exploited_b0f.png" alt="Reverse shell obtained by exploiting the buffer overflow" loading="lazy" style="max-width: 100%; width: 600px"></p>
+<p style="text-align:center;"><img src="/img/2020-02-D-Link-CVEs/exploited_b0f.webp" alt="Reverse shell obtained by exploiting the buffer overflow" loading="lazy" style="max-width: 100%; width: 600px"></p>
 <p>While the vulnerability is potentially exploitable via browser pivoting, exploitation may not be trivial due to the URL mangling introduced by the browser when applying URL encoding on the outgoing requests.</p>
 </div>
                 

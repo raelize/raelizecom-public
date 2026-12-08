@@ -233,7 +233,7 @@
 </p>
 <p>An actual photo of the setup is shown below. Note, the lab power supply is used to lower the voltage on the <code>VDD3P3_CPU</code> and <code>VDD3P3_RTC</code> signals as we have had less luck glitching this target at the 3.3 volts recommended by Espressif.</p>
 <p style="text-align:center;">
-    <img src="/img/esp32/crowbar/setup.png" alt="Photo of the ChipWhisperer-Husky attack setup and wiring" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/esp32/crowbar/setup.webp" alt="Photo of the ChipWhisperer-Husky attack setup and wiring" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Actual photo of the setup using NewAE's ChipWhisperer-Husky</figcaption>
 </p>
 <p>Besides timing the glitch, the Raspberry Pi Pico is also used to reset the ESP32 into <em>Bootloader Mode</em>. We used Espressif&rsquo;s <a href="https://docs.espressif.com/projects/esp-iot-solution/en/latest/hw-reference/ESP-Prog_guide.html">ESP-Prog</a>, designed around a FTDI FT2232H chip, to communicate with the target.</p>
@@ -349,8 +349,8 @@
 </ul>
 <p>We use our <a href="https://github.com/raelize/TAoFI-Analyzer">TAoFI-Analyzer</a> to plot all experiments. We observed one single successful glitch around <code>73,000</code> ns after the trigger. Moreover, we clearly see a repetitive pattern, which can be related to the activity with the external flash chip.</p>
 <p style="text-align:center;">
-    <a href="/img/esp32/crowbar/attack_encrypted_identify_1.png">
-        <img src="/img/esp32/crowbar/attack_encrypted_identify_1.png" alt="Glitch parameter plot from 0 to 161,000 ns after the trigger" loading="lazy" style="max-width: 80%; width: 600px">
+    <a href="/img/esp32/crowbar/attack_encrypted_identify_1.webp">
+        <img src="/img/esp32/crowbar/attack_encrypted_identify_1.webp" alt="Glitch parameter plot from 0 to 161,000 ns after the trigger" loading="lazy" style="max-width: 80%; width: 600px">
     </a>
     <figcaption>Glitching between 0 and 161,000 after the start of the bootloader copy</figcaption>
 </p>
@@ -475,8 +475,8 @@
 </ul>
 <p>We use our <a href="https://github.com/raelize/TAoFI-Analyzer">TAoFI-Analyzer</a> to plot all experiments.</p>
 <p style="text-align:center;">
-    <a href="/img/esp32/crowbar/attack_encrypted_codeexec_1.png">
-        <img src="/img/esp32/crowbar/attack_encrypted_codeexec_1.png" alt="Code execution glitch results between 70,000 and 75,000 ns" loading="lazy" style="max-width: 80%; width: 600px">
+    <a href="/img/esp32/crowbar/attack_encrypted_codeexec_1.webp">
+        <img src="/img/esp32/crowbar/attack_encrypted_codeexec_1.webp" alt="Code execution glitch results between 70,000 and 75,000 ns" loading="lazy" style="max-width: 80%; width: 600px">
     </a>
     <figcaption>Glitching between 70,000 and 75,000 after the start of the bootloader copy</figcaption>
 </p>

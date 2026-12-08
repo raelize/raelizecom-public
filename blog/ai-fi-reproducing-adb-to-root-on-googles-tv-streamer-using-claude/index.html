@@ -243,8 +243,8 @@
 <h2 id="setup">Setup</h2>
 <p>We humans built the physical setup. We wired up the Keysight <a href="https://www.keysight.com/us/en/product/DS1180A/glitch-pattern-generator.html">Spider</a>&rsquo;s <code>glitch out 1</code> to the Keysight <a href="https://www.keysight.com/us/en/product/DS1120A/unidirectional-fault-injection-probe.html">EMFI probe</a>&rsquo;s <code>digital glitch</code> input and the Spider&rsquo;s <code>voltage out 1</code> to the probe&rsquo;s <code>pulse amplitude</code>. We also calibrated NW/NE/SE corners for the Keysight <a href="https://www.keysight.com/us/en/product/DS1010A/precision-xyz-stage.html">XYZ stage</a>. We connected the <a href="https://www.yepkit.com/product/300110/YKUSH3">YKUSH3</a> between the laptop and the USB-C port of Google&rsquo;s TV Streamer.</p>
 <p style="text-align:center;">
-    <a href="/images/blog/tvstreamer-emfi-ai/setup_real.png">
-        <img src="/images/blog/tvstreamer-emfi-ai/setup_real.png" alt="Real setup reproducing the attack with Keysight EMFI tooling" loading="lazy" style="width:80%; max-width:80%">
+    <a href="/images/blog/tvstreamer-emfi-ai/setup_real.webp">
+        <img src="/images/blog/tvstreamer-emfi-ai/setup_real.webp" alt="Real setup reproducing the attack with Keysight EMFI tooling" loading="lazy" style="width:80%; max-width:80%">
     </a>
 </p>
 <p style="text-align:center; color:#666; font-size:0.9em;"><em>The setup used for reproducing the attack using Keysight's EMFI tooling.</em></p>
@@ -313,8 +313,8 @@
 </blockquote>
 <p>It&rsquo;s interesting <strong>Claude</strong> always comes up with a slightly different design but it often includes most of the functionality already that we need. This process can be optimized by creating a <code>SKILL.md</code> with all the required functionality that we need.</p>
 <p style="text-align:center;">
-    <a href="/images/blog/tvstreamer-emfi-ai/glitch-monitor.png">
-        <img src="/images/blog/tvstreamer-emfi-ai/glitch-monitor.png" alt="Live glitch monitor dashboard during the successful setresuid run" loading="lazy" style="width:90%; max-width:90%">
+    <a href="/images/blog/tvstreamer-emfi-ai/glitch-monitor.webp">
+        <img src="/images/blog/tvstreamer-emfi-ai/glitch-monitor.webp" alt="Live glitch monitor dashboard during the successful setresuid run" loading="lazy" style="width:90%; max-width:90%">
     </a>
 </p>
 <p style="text-align:center; color:#666; font-size:0.9em;"><em>Live glitch monitor during the successful setresuid run. Top-left: both USB-microscope feeds showing the probe over the SoC. Centre: 2D scatter of every glitch in the active campaign, colored G / P / R per the paper convention. The whole page auto-refreshes every two seconds.</em></p>

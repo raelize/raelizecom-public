@@ -229,25 +229,25 @@
 </p>
 <p>An actual photo of the setup at our lab is shown below.</p>
 <p style="text-align:center;">
-    <img src="/img/google/wifipro/emfi/setup.png" alt="Photo of the real EMFI lab setup with Keysight tooling" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/google/wifipro/emfi/setup.webp" alt="Photo of the real EMFI lab setup with Keysight tooling" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Real photo of the EMFI setup using Keysight tooling</figcaption>
 </p>
 <p>The EMFI probe tip is placed very close to, or even better, touching, the surface of the chip. This is shown in the image below.</p>
 <p style="text-align:center;">
-    <img src="/img/google/wifipro/emfi/probe_location.png" alt="EMFI probe tip touching the chip's surface" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/google/wifipro/emfi/probe_location.webp" alt="EMFI probe tip touching the chip's surface" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Photo of the EMFI tip on the chip's surface</figcaption>
 </p>
 <h4 id="communication">Communication</h4>
 <p>The device exposes a serial interface (i.e., <code>TX</code> and <code>RX</code>) on the PCB. We found these by probing the various test pads on the PCB of the device. The pads that carry the <code>TX</code> and <code>RX</code> signals of the serial interface are shown below.</p>
 <p style="text-align:center;">
-    <img src="/img/google/wifipro/emfi/uart.png" alt="PCB test pads carrying the TX and RX serial signals" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/google/wifipro/emfi/uart.webp" alt="PCB test pads carrying the TX and RX serial signals" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Photo of the TX/RX of the serial interface</figcaption>
 </p>
 <p>We use this serial interface to communicate with the test code used for the characterization.</p>
 <h4 id="trigger">Trigger</h4>
 <p>Being able to time the glitch is fundamental for FI attacks. For this target, we decided to leverage the GPIO signal used for the factory reset button. We simply soldered a wire to one of the reset button pads in order to access the GPIO signal at our best convenience.</p>
 <p style="text-align:center;">
-    <img src="/img/google/wifipro/emfi/reset_button.png" alt="Wire soldered to the factory reset button used as trigger" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/google/wifipro/emfi/reset_button.webp" alt="Wire soldered to the factory reset button used as trigger" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Photo of the factory reset button as a trigger</figcaption>
 </p>
 <p>This GPIO is configured in the <code>init.rc</code> at boot (see below).</p>
@@ -274,7 +274,7 @@
 <h4 id="reset">Reset</h4>
 <p>When glitches are injected, it&rsquo;s highly likely that, at some point, the target may enter into an erroneous state. A reliable reset procedure is needed to restore the target to a known state and flawlessly continue with the experiments. We decided to perform a power-on reset, whenever we need to reboot the target, by directly controlling the external power supply.</p>
 <p style="text-align:center;">
-    <img src="/img/google/wifipro/emfi/reset_relay.png" alt="Solid state relay used to power-cycle the target" loading="lazy" style="max-width: 80%; width: 600px">
+    <img src="/img/google/wifipro/emfi/reset_relay.webp" alt="Solid state relay used to power-cycle the target" loading="lazy" style="max-width: 80%; width: 600px">
     <figcaption>Photo of the relay used for reset</figcaption>
 </p>
 <p>We use a solid state relay, driven by a GPIO pin from our glitcher, to switch the original power supply on and off.</p>

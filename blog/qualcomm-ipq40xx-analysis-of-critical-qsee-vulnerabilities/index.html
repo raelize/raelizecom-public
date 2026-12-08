@@ -201,8 +201,8 @@
 <hr>
 <p>The <a href="https://www.linksys.com/us/p/P-EA8300/">Linksys EA8300</a> is a AC2200 Wi-Fi Tri-Band Router. Some of the information we used was obtained from <a href="https://openwrt.org/toh/linksys/linksys_ea8300">OpenWRT</a>&rsquo;s website and <a href="https://fccid.io/Q87-EA8300">FCCID</a>&rsquo;s website. This device is designed around the Qualcomm IPQ4019 SoC of which a picture is shown below.</p>
 <p style="text-align:center;">
-    <a href="/img/ipq40xx/ipq4019.png">
-        <img src="/img/ipq40xx/ipq4019.png" alt="Qualcomm IPQ4019 SoC on the Linksys EA8300 board" loading="lazy" style="max-width: 60%">
+    <a href="/img/ipq40xx/ipq4019.webp">
+        <img src="/img/ipq40xx/ipq4019.webp" alt="Qualcomm IPQ4019 SoC on the Linksys EA8300 board" loading="lazy" style="max-width: 60%">
     </a>
 </p>
 <p>Our interest was immediately piqued after reading its <a href="https://www.qualcomm.com/products/ipq4019">product description</a> as it supports two of our favorite security features <em>Secure Boot</em> and a <em>TEE</em>. At Raelize, we often analyze these technologies in order to provide adequate guidance to our clients.</p>
@@ -211,8 +211,8 @@
 <hr>
 <p>Hardware hacking often starts with opening the device. The OpenWRT website actually provides <a href="https://openwrt.org/toh/linksys/linksys_ea8300#opening_the_case">useful instructions</a> for it. Then, the next step is typically scoping out a serial interface, which, hopefully, provides a (root) shell. It&rsquo;s not uncommon for these type of devices that a serial interface is clearly marked on the printed circuit board (PCB). The Linksys EA8300 we are analyzing exposes the serial interface on an unpopulated connector marked <code>J3</code> as is shown in the picture below.</p>
 <p style="text-align:center;">
-    <a href="/img/ipq40xx/ea8300_serial.jpg">
-        <img src="/img/ipq40xx/ea8300_serial.jpg" alt="Serial interface on unpopulated header J3 of the EA8300" loading="lazy" style="max-width: 90%;">
+    <a href="/img/ipq40xx/ea8300_serial.webp">
+        <img src="/img/ipq40xx/ea8300_serial.webp" alt="Serial interface on unpopulated header J3 of the EA8300" loading="lazy" style="max-width: 90%;">
     </a>
 </p>
 <p>Again, very conveniently, the pin-out and other information required for communicating with the serial interface can be found on the <a href="https://openwrt.org/toh/linksys/linksys_ea8300#serial">device page</a> of the OpenWRT website. This spares us the probing of the pins for determining the needed parametes. There&rsquo;s no harm done standing on the shoulders of others!</p>

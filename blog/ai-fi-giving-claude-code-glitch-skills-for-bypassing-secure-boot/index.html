@@ -274,8 +274,8 @@
 <p>The hardware was wired up by hand. It&rsquo;s the same setup we use for our <a href="https://raelize.com/taofi/">TAoFI</a> training. <strong>Claude</strong> wrote all tooling from scratch, relying on third-party libraries where possible. For example, we used <a href="https://github.com/newaetech/chipwhisperer">chipwhisperer</a> for the Husky, <a href="https://github.com/picotech/picosdk-python-wrappers">picosdk</a> for the PicoScope, <a href="https://github.com/pyserial/pyserial">pyserial</a> for UART, an open-source <a href="https://github.com/dzwer/RK6006-Python-Module">RK6006-Python-Module</a> for the lab supply.</p>
 <p>Here is a picture of the actual setup:</p>
 <p style="text-align:center;">
-    <a href="/images/blog/esp32-sbv1-husky/setup-photo.png">
-        <img src="/images/blog/esp32-sbv1-husky/setup-photo.png" alt="Photo of the actual ESP32 glitching setup with ChipWhisperer Husky" loading="lazy" style="max-width: 100%; width: 900px">
+    <a href="/images/blog/esp32-sbv1-husky/setup-photo.webp">
+        <img src="/images/blog/esp32-sbv1-husky/setup-photo.webp" alt="Photo of the actual ESP32 glitching setup with ChipWhisperer Husky" loading="lazy" style="max-width: 100%; width: 900px">
     </a>
 </p>
 <p style="text-align:center; color:#666; font-size:0.9em;"><em>The actual setup used for this AI adventure.</em></p>
@@ -455,8 +455,8 @@
 </blockquote>
 <p>The result is <strong><code>campaign_monitor.py</code></strong>, a self-contained ~400-line Python HTTP server that reads from <code>huskyonly.sqlite</code> in read-only mode and serves an auto-refreshing dashboard on port 8083. <strong>It was written while the chip was glitching itself</strong>, every UI iteration we asked for landed in the live page within seconds, with the in-flight campaign continuing to write rows behind the scenes.</p>
 <p style="text-align:center;">
-    <a href="/images/blog/esp32-sbv1-husky/campaign-monitor.gif">
-        <img src="/images/blog/esp32-sbv1-husky/campaign-monitor.gif" alt="Live glitch monitor dashboard auto-refreshing during a campaign" loading="lazy" style="max-width: 100%; width: 1100px">
+    <a href="/images/blog/esp32-sbv1-husky/campaign-monitor.webp">
+        <img src="/images/blog/esp32-sbv1-husky/campaign-monitor.webp" alt="Live glitch monitor dashboard auto-refreshing during a campaign" loading="lazy" style="max-width: 100%; width: 1100px">
     </a>
 </p>
 <p style="text-align:center; color:#666; font-size:0.9em;"><em>The Glitch Monitor with auto refresh</em></p>

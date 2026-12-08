@@ -272,7 +272,7 @@
 <p>We performed a XY scan in a 30x30 grid across the chip&rsquo;s surface (i.e., 900 locations in total). For each location, we take 1,500 averaged traces, where for each trace 1,000 measurements are averaged with the same data. In other words, for each location we have a trace set consisting of 1500 averaged traces, representing 1.5M encryption operations. We average the traces because the level of noise is much more significant than during the <em>Power Analysis</em> attack. For each location, it took ~75 seconds to acquire the trace set, which means, with some additional time required for moving the <em>EM Probe</em> across the chip&rsquo;s surface, that the entire XY scan took roughly a day to complete. This lengthy process also shows the importance of being able to automate this process.</p>
 <p>Then, for each resulting trace set, we performed a <em>Known Key Correlation</em> analysis. Whenever the EM Probe picks up EM emissions related to the AES engine&rsquo;s operation, we should see correlation peaks at a specific moment in time. Interestingly, we identified multiple, significantly different, locations on the chip&rsquo;s surface. We selected, by visually analyzing the traces, two seemingly good locations for which the intermediate correlation traces are shown below.</p>
 <p style="text-align:center;">
-    <img src="/img/esp32/sca/resized/em-location-1.png" alt="Known key correlation trace at probe location A" loading="lazy" style="max-width: 100%; width: 600px">
+    <img src="/img/esp32/sca/resized/em-location-1.webp" alt="Known key correlation trace at probe location A" loading="lazy" style="max-width: 100%; width: 600px">
     <figcaption>Location A</figcaption>
 </p>
 <p style="text-align:center;">
