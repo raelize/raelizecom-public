@@ -69,7 +69,7 @@
 	<!-- RSS feed discovery -->
 	
 
-	<meta name="generator" content="Hugo 0.171.2">
+	<meta name="generator" content="Hugo 0.172.0">
 
 	<!-- plugins -->
 	
@@ -190,13 +190,14 @@
             <div class="col-lg-8 offset-lg-2">
                 <div class="post-single-content" background-color="0xff"><table class="advisory-meta">
     <tr><th>CVE</th><td>None</td></tr>
-    <tr><th>Affected</th><td>Espressif ESP32 (all revisions) with Secure Boot V1; ESP32 prior to v3.0 is NRND</td></tr>
+    <tr><th>Affected</th><td>Espressif ESP32 (v1, v2 and v3) with Secure Boot V1</td></tr>
     <tr><th>Discovered by</th><td><a href="https://raelize.com">Raelize</a></td></tr>
     <tr><th>Timeline</th><td>Reported to Espressif in November 2026</td></tr>
     <tr><th>Severity</th><td>High</td></tr>
     <tr><th>CVSS 3.1</th><td><strong>6.8</strong> (<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"><code>AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></a>)</td></tr>
     <tr><th>CWE</th><td><a href="https://cwe.mitre.org/data/definitions/696.html">CWE-696</a> Incorrect Behavior Order</td></tr>
-    <tr><th>Fixed</th><td>The ROM cannot be updated. Espressif recommends Secure Boot V2 (default on ECO3+) and flash encryption (see <a href="#mitigation">Mitigation</a>).</td></tr>
+    <tr><th>Fix</th><td>The ROM cannot be updated. Hence, Secure Boot V1 cannot be fixed on the affected chip revisions.</td></tr>
+    <tr><th>Notes</th><td>Espressif recommends <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">Secure Boot V2</a> (default on ECO3+), <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html">Flash Encryption</a> and a SiP package (see <a href="#mitigation">Mitigation</a>).</td></tr>
 </table>
 <h2 id="summary">Summary</h2>
 <p>The ESP32 ROM copies every segment of the 2nd-stage bootloader image to its load
@@ -205,7 +206,7 @@ the destination nor the length. An attacker who can write the SPI flash gets an
 arbitrary write before authentication, which we turn into arbitrary code
 execution at boot. No knowledge of the Secure Boot key is needed.</p>
 <p>All ESP32 revisions (v0, v1 and v3/ECO3) are affected when Secure Boot V1 is
-used; newer chips (ESP32-S2, -S3, -C series) use Secure Boot V2 and are not
+used. Newer chips (ESP32-S2, -S3, -C series) use Secure Boot V2 and are not
 vulnerable.</p>
 <hr>
 <h2 id="root-cause">Root cause</h2>
@@ -255,18 +256,14 @@ before any user code and persists across reboots. All it requires is write
 access to the SPI flash.</p>
 <hr>
 <h2 id="mitigation">Mitigation</h2>
-<p>The ROM cannot be updated on shipped silicon. Espressif considers ESP32
-revisions prior to v3.0 NRND (not recommended for new designs) and recommends
-Secure Boot V2, which is the default on ECO3 (v3.x) onwards and verifies before
-copying segments.</p>
-<p>On ESP32 v0/v1, enable flash encryption in release mode with the download-mode
-encryption paths and JTAG disabled; this prevents chosen plaintext reaching
-flash but does not fix the ROM and does not help when the attacker can write
-encrypted data.</p>
+<p>The ROM cannot be updated on shipped silicon.</p>
+<p>Espressif considers ESP32 revisions prior to v3.0 NRND (not recommended for new designs).</p>
+<p>For new designs, Espressif recommends the combination of <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">Secure Boot V2</a> (the default on ECO3 (v3.x) onwards, which verifies before copying segments), <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html">Flash Encryption</a> and a SiP package (flash integrated in the chip package, so that the SPI flash is not externally accessible).</p>
 <hr>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v1.html">ESP32 Secure Boot V1</a> (ESP-IDF documentation)</li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html">ESP32 Secure Boot V2</a> (ESP-IDF documentation)</li>
 <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf">ESP32 Technical Reference Manual</a></li>
 <li><a href="https://github.com/espressif/esp-rom-elfs">esp-rom-elfs</a> (ROM ELFs for static analysis)</li>
 </ul>

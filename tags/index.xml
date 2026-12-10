@@ -14,7 +14,7 @@
 		
 			<atom:link href="https://raelize.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Esp32</title>
+				<title>ESP32</title>
 				<link>https://raelize.com/tags/esp32/</link>
 				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
 				<guid>https://raelize.com/tags/esp32/</guid>
@@ -28,7 +28,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Fault Injection</title>
+				<title>Fault-Injection</title>
 				<link>https://raelize.com/tags/fault-injection/</link>
 				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
 				<guid>https://raelize.com/tags/fault-injection/</guid>
