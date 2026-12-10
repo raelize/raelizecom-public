@@ -14,7 +14,7 @@
 		
 			<atom:link href="https://raelize.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>ESP32</title>
+				<title>Esp32</title>
 				<link>https://raelize.com/tags/esp32/</link>
 				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
 				<guid>https://raelize.com/tags/esp32/</guid>
@@ -42,7 +42,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Secure-Boot</title>
+				<title>Secure Boot</title>
 				<link>https://raelize.com/tags/secure-boot/</link>
 				<pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
 				<guid>https://raelize.com/tags/secure-boot/</guid>
@@ -77,7 +77,7 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Claude Code</title>
+				<title>Claude-Code</title>
 				<link>https://raelize.com/tags/claude-code/</link>
 				<pubDate>Tue, 19 May 2026 09:00:00 +0200</pubDate>
 				<guid>https://raelize.com/tags/claude-code/</guid>

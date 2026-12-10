@@ -254,6 +254,11 @@ signature verification takes place.</p>
 code at boot without the Secure Boot key. The code runs in the ROM context
 before any user code and persists across reboots. All it requires is write
 access to the SPI flash.</p>
+<p>The attack does not work when Flash Encryption is enabled. The ROM then
+decrypts the bootloader image as it reads it from flash, so anything the
+attacker writes without the Flash Encryption key decrypts to unpredictable
+data. The attacker therefore cannot control the segment headers (load address
+and length) or the segment contents needed for the arbitrary write.</p>
 <hr>
 <h2 id="mitigation">Mitigation</h2>
 <p>The ROM cannot be updated on shipped silicon.</p>
